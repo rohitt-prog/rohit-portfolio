@@ -34,6 +34,11 @@ nav.desktop .active,.switch button[aria-pressed=true] {color:var(--paper)}
 .theme {width:38px;height:38px;display:grid;place-items:center}
 .action:hover,.theme:hover,.brand:hover {translate:0 -2px}
 .mobile {display:none}
+@media(min-width:901px) and (max-width:1080px) and (min-height:561px) {
+  header {padding-inline:clamp(16px,calc(50vw - 450px),32px)}
+  nav.desktop {position:static;translate:none}
+  nav.desktop a {padding-inline:13px}
+}
 dialog {max-width:none;max-height:none;width:100%;height:100%;margin:0}
 dialog[open] {animation:fade .35s}
 dialog nav {font-size:clamp(25px,6svh,44px);letter-spacing:-.05em;font-weight:500}

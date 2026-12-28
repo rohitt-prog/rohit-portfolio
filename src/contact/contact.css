@@ -54,7 +54,9 @@
 .email-actions [role=status] { position: absolute; width: 100%; font-size: 12px; top: calc(100% + 5px) }
 .contact-stage .profile-links {
   display: flex;
-  gap: 22px;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 clamp(10px, 4vw, 22px);
   margin-top: 34px;
   color: var(--muted);
 }
@@ -73,6 +75,7 @@
 .contact-stage .profile-links a:hover { color: var(--ink) }
 .profile-links svg, .email-actions svg, .to-top svg { transition: translate .3s }
 .profile-links a:hover svg, .email-actions a:hover svg { translate: 2px -2px }
+.profile-links a[download]:hover svg { translate: 0 2px }
 .contact-stage .profile-links, .footer-columns h3 {
   font: 500 11px JM, monospace;
   letter-spacing: .06em;

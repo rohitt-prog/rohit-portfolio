@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight, Moon, Sun } from 'lucide-react'
+import { ResumeLink } from './ResumeLink'
 import { destinations, github } from './links'
 
 function ThemeButton() {
@@ -77,6 +78,7 @@ export function Header() {
       <div className="flex gap-2 items-center">
         <ThemeButton />
         <a href={github} className="action desktop flex items-center gap-2">GitHub <ArrowUpRight size={15}/></a>
+        <ResumeLink className="action desktop flex items-center gap-2" />
         <button className="action mobile" aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>Menu</button>
       </div>
     </header>
@@ -89,6 +91,7 @@ export function Header() {
           : <span key={name} aria-disabled="true">{name}</span>
         )}
         <a href={github}>GitHub ↗</a>
+        <ResumeLink className="flex items-center gap-2" />
       </nav>
     </dialog>
   </>

@@ -1,9 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { ArrowUp, ArrowUpRight, Check, Copy } from 'lucide-react'
+import { ArrowUp, ArrowUpRight, Check, Copy, Download } from 'lucide-react'
 import { motion } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { destinations, email, profiles } from '../links'
+import { destinations, email, profiles, resumeFile, resumeUrl } from '../links'
 import './contact.css'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -43,7 +43,7 @@ function EmailActions() {
   )
 }
 
-function SocialLinks() {
+function SocialLinks({ showResume = false }: { showResume?: boolean }) {
   return (
     <div className="profile-links">
       {profiles.map(({name, url}) => (
@@ -51,6 +51,11 @@ function SocialLinks() {
           {name}<ArrowUpRight size={14} aria-hidden="true"/>
         </a>
       ))}
+      {showResume && (
+        <a href={resumeUrl} download={resumeFile} aria-label="Download Resume (PDF)">
+          Download Resume<Download size={14} aria-hidden="true"/>
+        </a>
+      )}
     </div>
   )
 }
@@ -86,7 +91,7 @@ export function Contact() {
           ))}
         </h2>
         <EmailActions />
-        <SocialLinks />
+        <SocialLinks showResume />
       </div>
     </section>
   )

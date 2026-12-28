@@ -1,3 +1,5 @@
+export const resumeFile = 'Rohit_Kumar_Resume.pdf'
+export const resumeUrl = '/' + resumeFile
 export const github = 'https://github.com/rohitt-prog'
 export const destinations = [
   { name: 'Home', id: 'home' },
