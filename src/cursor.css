@@ -1,0 +1,32 @@
+.cursor-layer {
+  --radius: 0px;
+  --lens-x: 0px;
+  --lens-y: 0px;
+  position: fixed;
+  inset: 0 auto auto 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .16s ease;
+  backdrop-filter: url(#cursor-zoom);
+  clip-path: circle(var(--radius) at calc(50% + var(--lens-x)) calc(50% + var(--lens-y)));
+}
+.cursor-layer::backdrop { background: transparent; pointer-events: none }
+.cursor-layer::after {
+  content: '';
+  position: absolute;
+  left: calc(50% + var(--lens-x));
+  top: calc(50% + var(--lens-y));
+  translate: -50% -50%;
+  width: calc(var(--radius) * 2);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px #13161b52, inset 0 0 0 2px #ffffff85, inset 0 -2px 5px #10141d12;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  html[data-cursor], html[data-cursor] *, html[data-cursor] dialog::backdrop { cursor: none !important }
+  html[data-cursor] .cursor-layer { opacity: 1 }
+}

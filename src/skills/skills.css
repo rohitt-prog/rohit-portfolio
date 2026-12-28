@@ -1,0 +1,171 @@
+.tool-stage {
+  min-height: 100svh;
+  padding: 94px 0 42px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(30px, 5svh, 64px);
+}
+.tool-intro {
+  font-size: clamp(24px, 3vw, 28px);
+  font-weight: 500;
+  letter-spacing: -.045em;
+  line-height: 1.08;
+}
+.tool-intro span { color: var(--soft) }
+.tool-layout {
+  width: min(94vw, 480px);
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: .88;
+}
+.tool-dial { display: none }
+.tool-layout::before, .tool-layout::after {
+  content: '';
+  position: absolute;
+  inset: 9% 12%;
+  border: 1px dashed color-mix(in srgb, var(--ink) 24%, transparent);
+  border-radius: 24%;
+  pointer-events: none;
+}
+.tool-layout::after { inset: 23%; border-style: solid; border-color: var(--line) }
+.tool-center { width: 48%; z-index: 1; pointer-events: none }
+.tool-center strong {
+  display: block;
+  font-weight: 500;
+  font-size: clamp(19px, 5vw, 30px);
+  line-height: 1.05;
+  letter-spacing: -.045em;
+}
+.tool-center p {
+  font-size: clamp(11px, 2.8vw, 14px);
+  line-height: 1.4;
+  text-wrap: balance;
+  margin: 9px auto 0;
+  color: var(--muted);
+}
+.tool-center :is(img,svg) { width: clamp(29px,9vw,50px); height: auto; margin: 0 auto 10px }
+.tool-group, .tool-orbit { position: absolute; inset: 0; pointer-events: none }
+.tool-group h3 { display: none }
+.tool-orbit button {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  pointer-events: auto;
+  translate: -50% -50%;
+  gap: 7px;
+  font-size: clamp(10px,2.7vw,13px);
+  line-height: 1.2;
+  color: var(--muted);
+  width: 24%;
+  min-height: 48px;
+  border-radius: 8px;
+}
+.tool-orbit button :is(img,svg) {
+  width: clamp(32px,10vw,54px);
+  height: auto;
+  transition: transform .35s cubic-bezier(.3,.7,.2,1),opacity .35s,filter .35s;
+}
+.tool-layout svg:not(.tool-dial) { color: var(--ink) }
+[data-theme="dark"] .tool-layout img:is([src$="github.svg"],[src$="flask.svg"],[src$="pandas.svg"]) {
+  filter: invert(1);
+}
+.tool-layout[data-preview=true] button:not([data-current=true]) :is(img,svg) {opacity: .3}
+.tool-orbit button[data-current=true] {color: var(--ink)}
+.tool-orbit button[data-current=true] :is(img,svg) {transform: scale(1.15) rotate(-4deg)}
+.tool-orbit button:nth-child(1) { left: 29%; top: 9% }
+.tool-orbit button:nth-child(2) { left: 71%; top: 9% }
+.tool-orbit button:nth-child(3) { left: 71%; top: 91% }
+.tool-orbit button:nth-child(4) { left: 29%; top: 91% }
+.tool-orbit button:nth-child(5) { left: 12%; top: 50% }
+.tool-orbit button:nth-child(6) { left: 88%; top: 50% }
+.tool-controls { display: flex; align-items: center; gap: 20px }
+.tool-controls span, .tool-group h3 {
+  font: 11px/1.4 JM,monospace;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.tool-controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--line), 0 8px 18px -10px #0004;
+}
+.tool-controls button:disabled { opacity: .38; cursor: default }
+.tool-controls button:enabled:hover { background: var(--ink); color: var(--paper); translate: 0 -2px }
+@media (max-width: 540px) {
+  .tool-intro span { display: block; font-size: 0 }
+  .tool-intro span::before { content: 'My toolkit'; font-size: 24px }
+}
+@media (min-width:901px) and (min-height:650px) {
+  .tool-stage { height: 100vh; padding: 0; display: block; position: relative }
+  .tool-intro { position: absolute; top: max(80px,10%); width: 100% }
+  .tool-layout {
+    position: absolute;
+    inset-inline: 0;
+    margin-inline: auto;
+    width: min(96vw,1660px);
+    height: min(66vh,760px);
+    top: max(20%, calc(53% - 380px));
+    aspect-ratio: auto;
+  }
+  .tool-layout::before,.tool-layout::after { display: none }
+  .tool-dial { display: block; position: absolute; width: min(48%,68vh,730px) }
+  .tool-center { width: min(25%,33vh,300px) }
+  .tool-center strong { font-size: clamp(25px,2.4vw,36px) }
+  .tool-center p { max-width: 240px; font-size: 14px }
+  .tool-center :is(img,svg) { width: 52px }
+  .tool-group { width: 26% }
+  .tool-group.side-1 { left: auto }
+  .tool-group h3 { display: block }
+  .tool-orbit { top: 8% }
+  .tool-orbit button { width: 49%; font-size: 12px }
+  .tool-orbit button :is(img,svg) { width: min(4.8vw,8vh,74px) }
+  .tool-orbit button:nth-child(even) :is(img,svg) { width: min(4vw,7vh,60px) }
+  .tool-orbit button:nth-child(1) { left: 64%; top: 10% }
+  .tool-orbit button:nth-child(2) { left: 20%; top: 24% }
+  .tool-orbit button:nth-child(3) { left: 75%; top: 43% }
+  .tool-orbit button:nth-child(4) { left: 29%; top: 59% }
+  .tool-orbit button:nth-child(5) { left: 70%; top: 79% }
+  .tool-orbit button:nth-child(6) { left: 21%; top: 92% }
+  .tool-orbit[data-count="4"] button:nth-child(3) { top: 56% }
+  .tool-orbit[data-count="4"] button:nth-child(4) { top: 82% }
+  .side-1 .tool-orbit, .side-1 .tool-orbit button { scale: -1 1 }
+  .tool-controls { position: absolute; bottom: 5%; left: 50%; translate: -50% 0 }
+}
+@media (min-width:901px) and (min-height:650px) and (prefers-reduced-motion:no-preference) {
+  #skills { height: 290vh }
+  .tool-stage { position: sticky; top: 0; overflow: hidden }
+}
+@media (max-height: 680px) and (max-width: 540px) {
+  .tool-stage { padding: 74px 0 16px; gap: 18px }
+  .tool-layout { width: min(94vw, 54svh); min-width: 280px }
+  .tool-center :is(img,svg) { width: 26px }
+  .tool-center strong { font-size: 18px }
+  .tool-orbit button :is(img,svg) { width: 32px }
+}
+@media (max-height: 560px) and (min-width: 541px) {
+  .tool-stage {
+    display: grid;
+    grid-template-columns: 38% 62%;
+    grid-template-rows: 1fr 1fr;
+    justify-items: center;
+    gap: 16px 0;
+    padding: 70px 0 10px;
+  }
+  .tool-layout { grid-area: 1 / 2 / 3; width: min(52vw, 82svh); min-width: 274px; aspect-ratio: 1.1 }
+  .tool-intro { align-self: end; max-width: 240px; font-size: 22px }
+  .tool-controls { align-self: start }
+  .tool-orbit button { font-size: 10px; width: 27% }
+  .tool-orbit button :is(img,svg) { width: 27px }
+  .tool-center :is(img,svg) { width: 24px; margin-bottom: 4px }
+  .tool-center strong { font-size: 17px }
+  .tool-center p { font-size: 11px; margin-top: 4px }
+}

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1044">
+ <defs>
+  <linearGradient id="metal" x2=".85" y2=".55">
+   <stop stop-color="#646567"/><stop offset=".13" stop-color="#fbfbfb"/><stop offset=".43" stop-color="#d3d4d6"/><stop offset=".66" stop-color="#77797b"/><stop offset=".85" stop-color="#e9ebea"/><stop offset="1" stop-color="#98999a"/>
+  </linearGradient>
+  <radialGradient id="shell" cx=".36" cy=".1" r=".91">
+   <stop stop-color="white"/><stop offset=".42" stop-color="#e3e3e3"/><stop offset=".8" stop-color="#95979a"/><stop offset=".92" stop-color="#535558"/><stop offset="1" stop-color="#babbbd"/>
+  </radialGradient>
+  <linearGradient id="glass" x1=".22" y1="0" x2=".6" y2="1">
+   <stop stop-color="#090a0b"/><stop offset=".2" stop-color="#303336"/><stop offset=".48" stop-color="#090b0e"/><stop offset=".86" stop-color="#000"/><stop offset="1" stop-color="#25282c"/>
+  </linearGradient>
+  <linearGradient id="coat">
+   <stop stop-color="#08090a"/><stop offset=".12" stop-color="#303133"/><stop offset=".32" stop-color="#121315"/><stop offset=".7" stop-color="#08090b"/><stop offset=".93" stop-color="#242526"/><stop offset="1" stop-color="#08090a"/>
+  </linearGradient>
+  <radialGradient id="rim" cx=".35" cy=".2" r=".86">
+   <stop stop-color="#636567"/><stop offset=".42" stop-color="#272829"/><stop offset=".83" stop-color="#090a0b"/><stop offset="1" stop-color="#38393b"/>
+  </radialGradient>
+  <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="11"/></filter>
+  <pattern id="mesh" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#fff" opacity=".12"/></pattern>
+  <path id="face" d="M-85 -82q-88 5-88 114t105 119q110 22 210-4 82-19 77-130-4-100-76-103z"/>
+  <g id="pixels" fill="#6cf7d7">
+   <rect x="-78" y="-29" width="32" height="45" rx="7"/>
+   <rect x="95" y="-29" width="32" height="45" rx="7"/>
+   <path d="M-18 47v17h19v17h46V64h18V47H47v16H0V47Z"/>
+  </g>
+ </defs>
+ <!-- Jacket and articulated neck -->
+ <path fill="url(#coat)" stroke="#414245" stroke-width="2" d="M12 1060Q43 819 163 757L354 634H660L827 753Q954 822 983 1060Z"/>
+ <path fill="url(#rim)" d="M226 712Q197 551 298 520Q491 452 703 543Q785 576 766 733Z"/>
+ <path fill="url(#glass)" d="M324 450H665L686 760H300Z"/>
+ <path fill="url(#metal)" d="M355 481L349 700L445 756L436 509Z"/>
+ <path fill="none" stroke="#434446" stroke-width="8" d="M475 604l175-2m-174 27l180-2m-180 28l180-2m-180 28l180-2"/>
+ <!-- Head -->
+ <g transform="translate(491 292) rotate(-9)">
+  <rect x="189" y="-55" width="88" height="190" rx="44" fill="url(#rim)"/>
+  <path fill="url(#shell)" stroke="#aaa" stroke-width="2" d="M-251-37C-246-203-126-275 15-275Q246-274 251-50L246 93Q227 264 39 270Q-234 272-251 62Z"/>
+  <path d="M-192-107Q-137-244 42-267M-138 174Q-92 252 45 266" fill="none" stroke="#555" stroke-width="3"/>
+  <g transform="translate(33 -13)">
+   <use href="#face" fill="#000" stroke="url(#metal)" stroke-width="27"/>
+   <use href="#face" fill="url(#glass)" stroke="#111" stroke-width="9"/>
+   <use href="#face" fill="url(#mesh)" opacity=".44"/>
+   <path d="M-135-49Q-97-91 134-73" fill="none" stroke="#fff" opacity=".45" stroke-width="4"/>
+   <use href="#pixels" filter="url(#glow)" opacity=".6"/>
+   <use href="#pixels"/>
+  </g>
+  <g transform="translate(-220 24)">
+   <rect x="-59" y="-112" width="146" height="230" rx="73" fill="url(#rim)"/>
+   <rect x="-86" y="-100" width="114" height="207" rx="56" fill="url(#metal)"/>
+   <ellipse cx="-52" cy="4" rx="49" ry="91" fill="url(#rim)" stroke="#555" stroke-width="4"/>
+   <ellipse cx="-52" cy="4" rx="40" ry="78" fill="url(#mesh)" stroke="#75e6d1" stroke-width="3"/>
+  </g>
+  <path d="M10 196h66" stroke="#393b3d" stroke-width="9" stroke-linecap="round"/>
+ </g>
+ <path fill="url(#coat)" stroke="#424345" stroke-width="2" d="M196 718Q207 638 239 563Q287 665 565 744Q725 663 746 597L792 744Q778 808 577 877Q260 808 196 718Z"/>
+ <path fill="none" stroke="#3d3e40" stroke-width="3" d="M239 583Q305 686 566 763Q709 692 749 623M565 745L580 1050M145 775Q267 800 299 1050M850 779Q756 815 740 1050"/>
+ <path d="M557 754l10 300" stroke="#050505" stroke-width="16"/>
+ <path d="M561 756l10 300" stroke="#888" stroke-dasharray="3 5" stroke-width="7"/>
+ <rect x="547" y="756" width="26" height="66" rx="7" fill="url(#metal)"/>
+</svg>

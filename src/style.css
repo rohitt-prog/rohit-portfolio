@@ -1,0 +1,128 @@
+@import "tailwindcss";
+@font-face{font-family:IT;font-weight:400;font-display:swap;src:url(/fonts/IT400.woff2)}
+@font-face{font-family:IT;font-weight:500;font-display:swap;src:url(/fonts/IT500.woff2)}
+@font-face{font-family:IT;font-weight:600;font-display:swap;src:url(/fonts/IT600.woff2)}
+@font-face{font-family:BG;font-weight:800;font-display:swap;src:url(/fonts/BG800.woff2)}
+@font-face{font-family:JM;font-display:swap;src:url(/fonts/JM400.woff2)}
+:root {
+  --paper:#fff; --ink:#0e0e0e; --muted:#666; --soft:#858585;
+  --type:#4a4a4a; --line:#0001; --glass:#ffffffcf;
+  font:400 16px/1.5 IT,system-ui,sans-serif;
+  letter-spacing:-.01em; -webkit-font-smoothing:antialiased;
+  scroll-behavior:smooth;
+}
+:root[data-theme=dark] {
+  color-scheme:dark; --paper:#121315; --ink:#fafafa; --muted:#bbb;
+  --soft:#aaa; --type:#bfc0c2; --line:#ffffff25; --glass:#222326db;
+}
+body,dialog {background:var(--paper);color:var(--ink)}
+body, .glass, .action, .switch, .pill, .location, .badge, .badge span, .brand b, .headline, button, a {
+  transition:color .4s, background-color .45s, box-shadow .4s, translate .3s;
+}
+button,a[href] {cursor:pointer}
+:focus-visible {outline:3px solid #308bdb;outline-offset:3px}
+header {padding:18px 32px}
+.glass,.badge {background:var(--glass);backdrop-filter:blur(14px);box-shadow:0 0 0 1px var(--line);border-radius:999px}
+.brand {gap:10px;font-weight:500;font-size:15px;letter-spacing:-.02em;padding:4px 14px 4px 4px}
+.brand b,.badge span {display:grid;place-items:center;border-radius:50%;background:var(--ink);color:var(--paper)}
+.brand b {width:30px;height:30px;font-weight:600}
+nav.desktop a,.switch button {position:relative;isolation:isolate;color:var(--muted);border-radius:999px}
+nav.desktop a {font-size:13px;padding:8px 15px}
+nav.desktop .active,.switch button[aria-pressed=true] {color:var(--paper)}
+.pill {position:absolute;inset:0;background:var(--ink);border-radius:inherit;z-index:-1}
+.action {background:var(--ink);color:var(--paper);font-size:13px;padding:10px 16px;border-radius:999px}
+.theme {width:38px;height:38px;display:grid;place-items:center}
+.action:hover,.theme:hover,.brand:hover {translate:0 -2px}
+.mobile {display:none}
+dialog {max-width:none;max-height:none;width:100%;height:100%;margin:0}
+dialog[open] {animation:fade .35s}
+dialog nav {font-size:clamp(25px,6svh,44px);letter-spacing:-.05em;font-weight:500}
+dialog span {color:var(--soft)}
+@media(max-height:360px) {
+  dialog nav {padding-top:56px;justify-content:flex-start;height:auto}
+}
+body:has(dialog[open]) {overflow:hidden}
+@keyframes fade {from{opacity:0}}
+
+#home {height:150svh}
+.stage {height:100svh;--edge:clamp(28px,4vw,56px)}
+.headline {position:absolute;bottom:56%;width:100%;color:var(--type);font:800 min(19.8vw,36svh)/.9 BG;letter-spacing:-.035em;text-transform:uppercase;height:.9em}
+.word {position:absolute;inset:0;display:flex;justify-content:center}
+.word:first-child {font-size:1.064em;letter-spacing:-.035em;top:auto;height:.9em}
+.word span {clip-path:inset(-2% -30% 0);height:.92em}
+.word i {display:block;font-style:normal;transition:color .25s}
+.word i:hover {color:var(--ink)}
+.portrait {position:absolute;left:50%;transform:translateX(-50%);height:min(86%,76vw);width:auto;max-width:none;bottom:-6%;pointer-events:none;user-select:none}
+.reveal {position:absolute;animation:rise .8s cubic-bezier(.2,.8,.2,1) var(--delay) both}
+@keyframes rise {from{opacity:0;transform:translateY(14px);filter:blur(6px)}}
+.intro {left:var(--edge);bottom:128px;--delay:.25s}
+h1 {font-weight:500;font-size:clamp(22px,2vw,26px);line-height:1.08;letter-spacing:-.045em}
+h1 span {color:var(--soft)}
+@media(max-width:1199px), (max-height:560px) {
+  :root:not([data-theme=dark]) h1 span {color:#757575}
+}
+.location {margin-top:14px;font:500 12px IT;background:var(--paper);border-radius:999px;padding:7px 12px 7px 10px;box-shadow:0 0 0 1px var(--line)}
+.location i {width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px #22c55e30;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse {50%{box-shadow:0 0 0 7px transparent}}
+.education {right:var(--edge);bottom:110px;display:grid;gap:18px;text-align:right;--delay:.45s}
+.education b {display:block;font-weight:500;font-size:40px;letter-spacing:-.06em;line-height:.9}
+.education small {display:block;margin-top:7px;font:10.5px/1.4 JM,monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.badge {display:flex;align-items:center;gap:8px;padding:9px 14px 9px 10px;font:500 13px IT;box-shadow:0 0 0 1px var(--line),0 18px 36px -18px #0007;animation:rise .8s cubic-bezier(.2,.8,.2,1) var(--delay) both,bob var(--period) ease-in-out calc(var(--delay) + 1s) infinite}
+.badge span {width:22px;height:22px}
+.badge-0 {left:calc(50% - min(330px,24vw));top:58%;--delay:.6s;--period:5s}
+.badge-1 {left:calc(50% + min(190px,14vw));top:63%;--delay:.75s;--period:6s}
+.badge-1 span {background:#22c55e;color:#102e19}
+.badge-2 {left:calc(50% + min(150px,11vw));top:80%;--delay:.9s;--period:5.5s}
+.badge svg {animation:tilt var(--period) ease-in-out infinite}
+@keyframes tilt {50%{rotate:12deg}}
+@keyframes bob {50%{translate:0 -8px}}
+.switch {position:absolute;left:var(--edge);bottom:56px;padding:5px;border-radius:999px;background:var(--paper);box-shadow:0 0 0 1px var(--line),0 20px 40px -12px #0008}
+.switch button {display:flex;align-items:center;gap:8px;font-weight:500;font-size:14px;padding:11px 20px}
+.hint,.scroll {position:absolute;font:11px JM,monospace;color:var(--muted)}
+.hint {left:calc(var(--edge) + 8px);bottom:30px}
+.scroll {right:var(--edge);bottom:40px;gap:10px;letter-spacing:.02em;text-transform:uppercase}
+.scroll span {width:1px;height:40px;background:var(--line);position:relative;overflow:hidden}
+.scroll span:after {content:"";position:absolute;top:-40%;width:1px;height:40%;background:var(--ink);animation:slide 1.8s infinite}
+@keyframes slide {to{top:100%}}
+
+@media(max-width:900px), (max-height:560px) {
+  header {padding:14px 16px}
+  .desktop,.education,.hint,.badge-1 {display:none}
+  .mobile {display:block}
+  .intro {left:0;right:0;top:15%;bottom:auto;text-align:center}
+  h1 {font-size:24px}
+  .location {font-size:11px;margin-top:12px}
+  .headline {bottom:51%;font-size:min(19.8vw,19svh)}
+  .portrait {height:56%;bottom:-3%}
+  .badge {font-size:11.5px;padding:7px 11px 7px 8px}
+  .badge span {width:18px;height:18px}
+  .badge-0 {left:12px;top:64%}
+  .badge-2 {left:auto;right:12px;top:72%}
+  .switch {left:50%;transform:translateX(-50%);bottom:30px}
+  .switch button {padding:9px 15px;font-size:13px}
+}
+@media(max-height:680px) and (max-width:900px), (max-height:560px) {
+  .stage {min-height:520px}
+  .intro {top:72px}
+  h1 {font-size:20px}
+  .location {margin-top:8px}
+  .headline {font-size:min(19.8vw,16svh)}
+  .switch {bottom:14px}
+}
+@media(max-height:519px) and (min-width:500px) {
+  .stage {min-height:320px}
+  .headline {bottom:48%;font-size:min(18vw,27svh)}
+  .portrait {height:65%;bottom:-9%}
+  .intro {top:auto;bottom:86px;left:16px;right:auto;text-align:left}
+  h1 {font-size:17px}
+  .location {font-size:10px}
+  .switch {left:16px;transform:none;bottom:24px}
+  .switch button {padding:8px 10px;font-size:12px}
+  .badge-0 {left:auto;right:16px;top:59%}
+  .badge-2 {top:76%}
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  #home {height:auto}
+  .scroll {display:none}
+}

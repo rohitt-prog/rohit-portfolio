@@ -1,0 +1,161 @@
+.portrait.companion-robot {
+  aspect-ratio: 1000 / 1044;
+  width: auto;
+  background: none;
+  border: 0;
+  padding: 0;
+  pointer-events: none;
+}
+.companion-robot svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: visiblePainted;
+}
+.companion-hello, .companion-note {
+  pointer-events: none;
+  z-index: 10;
+}
+.companion-hello {
+  position: absolute;
+  left: calc(50% + min(26svh, 22vw) + 12px);
+  top: clamp(45%, calc(106% - 52vw), 50%);
+  width: min(246px, 25vw);
+}
+.companion-status {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 4px #22c55e20;
+}
+.companion-note {
+  position: fixed;
+  right: 32px;
+  bottom: 24px;
+  width: min(330px, 90vw);
+}
+.companion-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 18px;
+  padding: 14px 18px;
+  background: var(--paper);
+  box-shadow: 0 0 0 1px var(--line), 0 14px 32px -16px #0005;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-wrap: pretty;
+  transform-origin: left center;
+}
+.companion-note .companion-card { padding-left: 12px }
+.companion-note img { border-radius: 50%; background: #f5f5f5; flex: none }
+@media(max-width:900px), (max-height:560px) {
+  .companion-card { font-size: 13px; padding: 10px 14px }
+  .companion-hello {
+    left: calc(50% + 17svh + 10px);
+    top: 58%;
+    width: min(224px, calc(50% - 17svh - 24px));
+  }
+  .companion-note { right: 50%; translate: 50% 0; bottom: max(16px, env(safe-area-inset-bottom)) }
+}
+/* Narrow portraits leave no clear space beside the face. Use the gap above the role switch. */
+@media (max-width:719px), (max-width:900px) and (max-aspect-ratio: 2/3), (max-height:519px) {
+  .companion-hello {
+    left: 50%;
+    translate: -50% 0;
+    top: auto;
+    bottom: max(84px, 12%);
+    width: min(254px, 88vw);
+  }
+  .companion-hello .companion-card { transform-origin: center bottom }
+}
+@media(max-height:680px) and (max-width:719px) {
+  .companion-hello { bottom: 68px }
+  .companion-hello .companion-card { padding: 5px 11px; font-size: 12px }
+}
+/* Keep the role switch clear on compact landscape phones. */
+@media(max-height:519px) and (min-width:500px) and (max-width:839px) {
+  .companion-hello { left: max(205px, 50% - 140px); translate: none; width: 286px; bottom: 7px }
+  .companion-hello .companion-card { padding: 6px 10px; font-size: 11px; gap: 8px; justify-content: center }
+}
+/* In wide landscape, leave the right edge free for the project labels. */
+@media(min-width:840px) and (max-height:519px) {
+  .companion-hello {
+    left: calc(50% + 20svh + 10px);
+    translate: none;
+    top: 54%;
+    bottom: auto;
+    width: min(218px, calc(50% - 20svh - 152px));
+  }
+  .companion-hello .companion-card { transform-origin: left center; padding: 6px 10px; font-size: 12px }
+}
+@media(min-width:901px) and (min-height:561px) and (max-height:640px) {
+  .companion-hello .companion-card { padding: 8px 12px; font-size: 12px }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .companion-robot svg { transition: scale .35s ease; transform-origin: 50% 80% }
+  .companion-robot:hover svg { scale: 1.012 }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .companion-robot svg { animation: companion-float 5s ease-in-out infinite }
+  .companion-robot svg > g { animation: companion-tilt 7s ease-in-out infinite }
+  .companion-robot #pixels rect {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: companion-blink 6.4s infinite;
+  }
+  .companion-robot[data-greeting=true] svg > g { animation: companion-nod 1.35s ease-in-out }
+  .companion-robot[data-greeting=true] #pixels rect { animation: companion-smile 1.35s ease-in-out }
+  .companion-robot[data-speaking=true] #pixels path {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: companion-speak 1.18s ease-in-out infinite;
+  }
+  .companion-robot.resting :is(svg, svg > g, #pixels rect, #pixels path) { animation-play-state: paused }
+}
+@keyframes companion-float { 50% { translate: 0 -0.65% } }
+/* The head group's neutral pose in avatar.svg is translate(491 292) rotate(-9). */
+@keyframes companion-tilt {
+  0%,100% { transform: translate(491px,292px) rotate(-9deg) }
+  50% { transform: translate(495px,290px) rotate(-7deg) }
+}
+@keyframes companion-nod {
+  0%,100% { transform: translate(491px,292px) rotate(-9deg) }
+  25% { transform: translate(504px,285px) rotate(-2deg) }
+  47% { transform: translate(502px,305px) rotate(-4deg) }
+  72% { transform: translate(486px,288px) rotate(-12deg) }
+}
+@keyframes companion-blink {
+  0%,33%,36%,88%,91%,100% { transform: scaleY(1) }
+  34.5%,89.5% { transform: scaleY(.08) }
+}
+@keyframes companion-smile {
+  24%,70% { transform: scale(1.06,1.1) }
+  47% { transform: scale(1.16,.25) }
+}
+@media(min-width:901px) and (min-height:650px) {
+  .companion-note[data-section="certifications"] {
+    right: 54%;
+    translate: 50% 0;
+  }
+  .companion-note[data-section="contact"] {
+    top: 78px;
+    bottom: auto;
+    width: min(330px, 32vw);
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .companion-card, .companion-card span { opacity: 1 !important; transform: none !important }
+}
+
+@keyframes companion-speak {
+  0%, 37%, 68%, 100% { transform: scale(1) }
+  12%, 52% { transform: scale(.94, .64) }
+  24%, 60% { transform: scale(.98, 1.13) }
+  79% { transform: scale(1.03, .78) }
+}

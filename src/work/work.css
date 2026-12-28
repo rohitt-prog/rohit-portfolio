@@ -1,0 +1,163 @@
+#work {
+  --cover-shadow: 0 40px 70px -36px #0008;
+  background: var(--paper);
+  transition: background-color .45s;
+}
+.work-stage {
+  max-width: 670px;
+  margin: auto;
+  padding: 90px 18px 44px;
+}
+.work-title h2 {
+  font-size: clamp(32px, 3vw, 46px);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -.05em;
+}
+.work-title p { margin-top: 10px; font-size: 15px; color: var(--muted) }
+.work-title small, .work-picker, .work-count { display: none }
+.work-deck { display: grid; gap: 80px; padding-top: 70px }
+.project-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 4px 30px 30px 30px;
+  position: relative;
+  top: auto;
+  background: linear-gradient(125deg, #ffffff12, transparent 30%), #0e0e0e;
+  color: white;
+  box-shadow: inset 0 0 0 1px #ffffff1c, var(--cover-shadow);
+}
+.project-tab {
+  position: absolute;
+  bottom: calc(100% - 2px);
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-inline: 20px;
+  min-width: 42%;
+  height: 36px;
+  background: #202020;
+  border-radius: 22px 22px 0 0;
+  font: 500 12px IT;
+}
+.project-tab span, .work-count, .work-title small, .work-picker span {
+  font: 11px JM, monospace;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.project-tab span { color: #bbb }
+.project-cover {
+  position: relative;
+  overflow: hidden;
+  flex: 1 0 auto;
+  aspect-ratio: 1.55;
+  margin: 14px 14px 0;
+  border-radius: 20px;
+  background: #075456;
+}
+.project-card:nth-child(2) .project-cover { background: radial-gradient(ellipse at 25% 0%, #f5efff, #b098ff) }
+.project-card:nth-child(3) .project-cover { background: linear-gradient(145deg, #fff4d5, #ff965a) }
+.project-cover > svg { position: absolute; width: 100%; height: 100% }
+.project-info { padding: 20px clamp(18px,2vw,26px) 24px }
+.project-info ul { display: flex; flex-wrap: wrap; gap: 4px 9px; font-size: 12px; color: #bbb }
+.project-info li + li::before { content: '·'; margin-right: 9px }
+.project-info h3 {
+  font-size: clamp(24px,2.2vw,30px);
+  font-weight: 500;
+  letter-spacing: -.04em;
+  line-height: 1.15;
+  margin: 12px 0 6px;
+}
+.project-info p { font-size: 14.5px; color: #ddd; line-height: 1.45 }
+.project-info a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  border-radius: 99px;
+  background: #fff;
+  color: #111;
+  font-size: 13px;
+  padding: 12px 18px;
+}
+@media (min-width: 480px) {
+  .project-info {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 18px;
+  }
+  .project-info ul { grid-column: 1 / -1 }
+  .project-info a { grid-column: 2; grid-row: 2 / 4; align-self: end }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .project-cover > svg { transition: transform .75s cubic-bezier(.2,.75,.2,1) }
+  .project-card:is(:hover,:focus-within) .project-cover > svg { transform: scale(1.055) }
+  .project-card:is(:hover,:focus-within) .flow-trace { animation: trace 1s linear infinite }
+  .project-info a svg { transition: transform .3s }
+  .project-info a:hover svg { transform: translate(2px,-2px) }
+  .project-info a:hover { translate: 0 -2px }
+}
+@keyframes trace { to { stroke-dashoffset: -36 } }
+
+@media (max-width: 900px) and (min-height: 720px) and (prefers-reduced-motion: no-preference) {
+  .project-card { position: sticky; top: var(--stack-top) }
+  .project-cover { max-height: 43svh }
+}
+
+@media (min-width: 901px) and (min-height: 650px) and (prefers-reduced-motion: no-preference) {
+  #work { height: 340vh }
+  .work-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    max-width: none;
+    overflow: hidden;
+    padding: 0;
+  }
+  .work-title {
+    position: absolute;
+    right: min(7vw,96px);
+    top: 18%;
+    text-align: right;
+  }
+  .work-title small { display: block; margin-top: 10px; color: var(--muted) }
+  .work-deck {
+    position: absolute;
+    left: 12vw;
+    top: 54%;
+    transform: translateY(-50%);
+    width: clamp(390px,38vw,min(680px,68vh));
+    height: min(65vh, max(470px,38vw));
+    padding: 0;
+    display: block;
+  }
+  .project-card { position: absolute; inset: 0; top: 0; will-change: transform, opacity }
+  .project-cover { flex: 1; aspect-ratio: auto }
+  .work-count { display: block; position: absolute; left: 56px; bottom: 36px; color: var(--muted) }
+  .work-picker { display: block; position: absolute; right: min(17vw,240px); top: 59% }
+  .work-picker button {
+    position: absolute;
+    top: -26px;
+    right: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: clamp(17px,1.5vw,21px);
+    letter-spacing: -.03em;
+    height: 52px;
+    padding: 0 22px;
+    border-radius: 99px;
+    background: var(--paper);
+    color: var(--muted);
+    box-shadow: 0 0 0 1px var(--line);
+    transform-origin: right center;
+  }
+  .work-picker button:hover { translate: -6px; color: var(--ink) }
+  .work-picker button[aria-pressed=true] {
+    background: var(--ink);
+    color: var(--paper);
+    box-shadow: 0 14px 30px -14px #0007;
+  }
+  .work-picker span { background: var(--paper); color: var(--ink); padding: 4px 8px; margin-left: 16px; border-radius: 6px }
+}
