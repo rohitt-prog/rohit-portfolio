@@ -9,7 +9,6 @@ const introduction = "I'm Rohit's little AI companion. Feel free to explore!"
 const messages: Record<string, string> = {
   home: 'Welcome! Take a look around.',
   work: 'Curious about what Rohit builds? Explore these projects!',
-  certifications: "Learning never stops. Here are some of Rohit's certifications!",
   experience: "Here's a little about Rohit's journey.",
   skills: 'These are the tools and technologies Rohit works with.',
   contact: "Have something interesting in mind? Let's connect!",

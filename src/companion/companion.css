@@ -139,10 +139,6 @@
   47% { transform: scale(1.16,.25) }
 }
 @media(min-width:901px) and (min-height:650px) {
-  .companion-note[data-section="certifications"] {
-    right: 54%;
-    translate: 50% 0;
-  }
   .companion-note[data-section="contact"] {
     top: 78px;
     bottom: auto;

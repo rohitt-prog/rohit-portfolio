@@ -58,7 +58,7 @@
   line-height: 1.4;
   transition: color .35s, background-color .35s, translate .35s;
 }
-.journey-facts > div:hover { background: var(--ink); color: var(--paper); translate: 4px 0 }
+.journey-facts > div:is(:hover,:focus-within) { background: var(--ink); color: var(--paper); translate: 4px 0 }
 .journey-facts dt, .journey-result :is(p,small) {
   font: 10.5px/1.45 JM,monospace;
   letter-spacing: .05em;
@@ -66,7 +66,7 @@
   color: var(--muted);
 }
 .journey-facts dt { margin-bottom: 3px }
-.journey-facts > div:hover dt { color: inherit }
+.journey-facts > div:is(:hover,:focus-within) dt { color: inherit }
 .journey-lines { display: none }
 .journey-portrait {
   position: relative;
@@ -156,7 +156,7 @@ dialog a[aria-current=location] { text-decoration: underline; text-underline-off
   .journey-result h3 { font-size: 20px }
 }
 @media (min-width:901px) and (min-height:650px) and (prefers-reduced-motion:no-preference) {
-  #experience { height: 300vh }
+  #experience { height: calc(var(--chapters) * 100vh) }
   .journey-stage { position: sticky; top: 0 }
 }
 @media (max-width: 900px) and (min-height: 900px) {

@@ -1,8 +1,11 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
-import { ChevronRight, GraduationCap, Layers, Trophy } from 'lucide-react'
+import { ChevronRight, CodeXml, GraduationCap, Layers, Trophy } from 'lucide-react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { CertificateEntry } from '../certifications/Certifications'
+import { CertificateViewer } from '../certifications/CertificateViewer'
+import { credentials } from '../certifications/credentials'
 import './experience.css'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -28,7 +31,12 @@ const chapters = [
     ],
   },
   {
-    title: 'Activities', Icon: Trophy, color: '#d68412',
+    title: 'Certifications', Icon: Trophy, color: '#d68412',
+    caption: 'Certifications', detail: 'Programming & AI/ML',
+    certificates: credentials,
+  },
+  {
+    title: 'Activities', Icon: CodeXml, color: '#d68412',
     caption: 'Technomeet', detail: '2nd position',
     facts: [
       ['Hackathons', 'Smart India Hackathon 2026'],
@@ -39,25 +47,29 @@ const chapters = [
   },
 ]
 
-function Diagram({ index }: { index: number }) {
-  const { facts, caption, detail, Icon } = chapters[index]
+function Diagram({ index, onOpen }: { index: number; onOpen: (index: number) => void }) {
+  const { facts, certificates, caption, detail, Icon } = chapters[index]
+  const entries = certificates ?? facts
   const reduced = useReducedMotion()
   const [highlight, setHighlight] = useState(-1)
   return (
     <div className="journey-diagram">
-      <dl className="journey-facts">
-        {facts.map(([label, value], i) => (
-          <motion.div key={label} initial={reduced ? false : {opacity: 0, x: -12}}
+      <dl className="journey-facts" data-certificates={certificates ? true : undefined}>
+        {entries.map((entry, i) => (
+          <motion.div key={Array.isArray(entry) ? entry[0] : entry.file} initial={reduced ? false : {opacity: 0, x: -12}}
             animate={{opacity: 1, x: 0}} transition={{duration: .38, delay: i * .055}}
+            onFocus={() => setHighlight(i)} onBlur={() => setHighlight(-1)}
             onMouseEnter={() => setHighlight(i)} onMouseLeave={() => setHighlight(-1)}>
-            <dt>{label}</dt><dd>{value}</dd>
+            {Array.isArray(entry)
+              ? <><dt>{entry[0]}</dt><dd>{entry[1]}</dd></>
+              : <CertificateEntry cert={entry} onOpen={() => onOpen(i)}/>}
           </motion.div>
         ))}
       </dl>
       <svg className="journey-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        {facts.map(([label], i) => {
-          const y = (i + .5) * 100 / facts.length
-          return <motion.path key={label} d={`M0 ${y} C50 ${y} 46 50 100 50`}
+        {entries.map((_, i) => {
+          const y = (i + .5) * 100 / entries.length
+          return <motion.path key={i} d={`M0 ${y} C50 ${y} 46 50 100 50`}
             className={highlight === i ? 'lit' : ''}
             initial={reduced ? false : {pathLength: 0}} animate={{pathLength: 1}}
             transition={{duration: .65, delay: i * .055}} />
@@ -82,6 +94,7 @@ export function Experience() {
   const root = useRef<HTMLElement>(null)
   const scroll = useRef<ScrollTrigger | null>(null)
   const [index, setIndex] = useState(0)
+  const [viewer, setViewer] = useState<number | null>(null)
   const reduced = useReducedMotion()
 
   useLayoutEffect(() => {
@@ -106,6 +119,24 @@ export function Experience() {
     return () => media.revert()
   }, [reduced])
 
+  // Keep bookmarks from the former standalone section working.
+  useLayoutEffect(() => {
+    function openBookmark() {
+      if (location.hash !== '#certifications') return
+      const next = chapters.findIndex(chapter => chapter.certificates)
+      const trigger = scroll.current
+      if (trigger) {
+        window.scrollTo({top: trigger.start + next / (chapters.length - 1) * (trigger.end - trigger.start), behavior: 'instant'})
+      } else {
+        setIndex(next)
+        root.current?.scrollIntoView({behavior: 'instant'})
+      }
+    }
+    openBookmark()
+    window.addEventListener('hashchange', openBookmark)
+    return () => window.removeEventListener('hashchange', openBookmark)
+  }, [])
+
   function choose(next: number) {
     const trigger = scroll.current
     if (!trigger) return setIndex(next)
@@ -114,7 +145,7 @@ export function Experience() {
   }
 
   return (
-    <section id="experience" aria-labelledby="journey-title" ref={root}>
+    <section id="experience" aria-labelledby="journey-title" ref={root} style={{'--chapters': chapters.length} as React.CSSProperties}>
       <div className="journey-stage" style={{'--accent': chapters[index].color} as React.CSSProperties}>
         <h2 className="journey-heading" id="journey-title">
           <span>Experience &amp; journey</span>Inside and beyond the classroom.
@@ -130,9 +161,10 @@ export function Experience() {
           </button>
         </div>
         <div aria-live="polite" aria-atomic="true">
-          <Diagram key={index} index={index} />
+          <Diagram key={index} index={index} onOpen={setViewer} />
         </div>
       </div>
+      {viewer !== null && <CertificateViewer index={viewer} onChange={setViewer} onClose={() => setViewer(null)}/>}
     </section>
   )
 }

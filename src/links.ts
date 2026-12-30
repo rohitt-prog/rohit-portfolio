@@ -4,7 +4,6 @@ export const github = 'https://github.com/rohitt-prog'
 export const destinations = [
   { name: 'Home', id: 'home' },
   { name: 'Work', id: 'work' },
-  { name: 'Certifications', id: 'certifications' },
   { name: 'Experience', id: 'experience' },
   { name: 'Skills', id: 'skills' },
   { name: 'Contact', id: 'contact' },

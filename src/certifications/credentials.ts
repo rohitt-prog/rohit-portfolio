@@ -1,4 +1,4 @@
-type Credential = {
+export type Credential = {
   file: string
   title: string
   label: string
@@ -9,7 +9,7 @@ type Credential = {
   | { issuer: 'Infosys Springboard' | 'AWS Training & Certification' }
 )
 
-export const credentials: Credential[] = [
+const allCredentials: Credential[] = [
   {
     file: 'java', label: 'Java (Basic)', title: 'Java (Basic)', issuer: 'HackerRank',
     category: 'Programming', date: '2026-11-10', id: '24EF7722E661',
@@ -35,6 +35,9 @@ export const credentials: Credential[] = [
     issuer: 'Infosys Springboard', category: 'AI/ML', date: '2026-04-28',
   },
 ]
+
+const selectedFiles = ['java', 'sql', 'aws-ml']
+export const credentials = allCredentials.filter(cert => selectedFiles.includes(cert.file))
 
 export function displayDate(date: string, month: 'short' | 'long' = 'short') {
   return new Date(date).toLocaleDateString('en-GB', {

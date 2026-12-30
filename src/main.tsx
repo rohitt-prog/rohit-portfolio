@@ -1,5 +1,4 @@
 import { Cursor } from './Cursor'
-import { Certifications } from './certifications/Certifications'
 import { Work } from './work/Work'
 import { createRoot } from 'react-dom/client'
 import { MotionConfig } from 'framer-motion'
@@ -14,7 +13,7 @@ import { Contact, Footer } from './contact/Contact'
 createRoot(document.getElementById('root')!).render(
   <MotionConfig reducedMotion="user">
     <Header />
-    <main><Hero /><Work /><Certifications /><Experience /><Skills /><Contact /></main>
+    <main><Hero /><Work /><Experience /><Skills /><Contact /></main>
     <Footer />
     <Cursor />
   </MotionConfig>

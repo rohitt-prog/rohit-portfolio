@@ -1,96 +1,30 @@
-#certifications {
-  --cover-shadow: 0 40px 70px -36px #0008;
-  background: var(--paper);
-  transition: background-color .45s;
+.journey-facts[data-certificates] > div { position: relative; line-height: 1.25 }
+.journey-facts[data-certificates] dt {
+  font: 500 14px/1.2 IT;
+  letter-spacing: -.02em;
+  text-transform: none;
+  color: inherit;
 }
-.cert-open {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  border-radius: inherit;
-  text-align: left;
-}
-.cert-open:focus-visible { outline-offset: -4px }
-.cert-papers {
-  position: relative;
-  display: grid;
-  place-items: center;
-  margin: 7% auto 0;
-  width: 86%;
-  aspect-ratio: 1.29;
-  transition: transform .6s cubic-bezier(.2,.75,.2,1);
-}
-.cert-papers::before,.cert-papers::after {
-  content: '';
-  position: absolute;
-  inset: 4% 0;
-  border-radius: 5px;
-  background: #aaa9a7;
-  rotate: -4deg;
-  transition: rotate .45s;
-}
-.cert-papers::after { background: #deddd9; rotate: 3deg }
-.cert-papers img {
-  position: relative;
-  width: 100%;
-  border-radius: 5px;
-  z-index: 1;
-  box-shadow: 0 12px 28px #0004;
-}
-.cert-info {
+.journey-facts[data-certificates] dd { font-size: 12px }
+.cert-meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
-  padding: 26px clamp(18px,2vw,26px) 24px;
-  width: 100%;
+  gap: 4px;
+  margin-top: 6px;
 }
-.cert-details { display: grid; gap: 6px }
-.cert-details time { font-size: 12px; color: #bbb }
-.cert-details strong { font: 500 clamp(19px,1.65vw,26px)/1.12 IT; letter-spacing: -.035em }
-.cert-course { font-size: 14px; color: #ddd }
-.cert-action {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  padding: 13px 17px;
-  background: white;
-  color: #111;
-  border-radius: 99px;
-  font-size: 13px;
-  white-space: nowrap;
-  transition: translate .3s;
+.cert-meta time { font-size: 11px; color: var(--muted) }
+.journey-facts > div:is(:hover,:focus-within) time { color: inherit }
+.cert-meta button { display: flex; align-items: center; gap: 3px; font-weight: 500 }
+.cert-meta button::after { content: ''; position: absolute; inset: 0 }
+@media (min-width: 901px) and (min-height: 650px) {
+  .journey-facts[data-certificates] {
+    justify-self: end;
+    width: clamp(100%, 29vw, 420px);
+  }
 }
 .cert-controls span { font: 11px JM,monospace; letter-spacing: .04em }
-@media (prefers-reduced-motion:no-preference) {
-  .cert-open:is(:hover,:focus-visible) .cert-papers { transform: translateY(-3px) scale(1.02) }
-  .cert-open:is(:hover,:focus-visible) .cert-papers::before { rotate: -6deg }
-  .cert-open:is(:hover,:focus-visible) .cert-papers::after { rotate: 5deg }
-  .cert-open:hover .cert-action { translate: 0 -2px }
-}
-@media (max-width:900px) and (min-height:720px) {
-  .cert-papers { max-width: 52svh }
-}
-@media (min-width:901px) and (min-height:650px) and (prefers-reduced-motion:no-preference) {
-  /* The same 120vh travel per change as Work, with five changes. */
-  #certifications { height: 700vh }
-  #certifications .work-picker { top: 0; right: min(15vw,240px) }
-  #certifications .work-picker button { white-space: nowrap }
-  .cert-open { min-height: 0; container-type: size; justify-content: space-between }
-  .cert-papers { width: min(86%, (100cqh - 132px) * 1.29); margin-block: auto }
-  .cert-info { height: 100px; flex-wrap: nowrap; padding-top: 8px }
-  .cert-details { flex: 1 }
-  .cert-course { display: none }
-}
-@media (min-width:901px) and (max-width:1160px) and (min-height:650px) {
-  #certifications .work-picker { right: 11vw }
-  #certifications .work-picker button { padding: 0 15px; gap: 8px; font-size: 16px }
-  #certifications .work-picker span { margin-left: 4px }
-  #certifications .work-title p { max-width: 335px }
-  .cert-action { padding-inline: 13px }
-}
 dialog.cert-viewer {
   margin: auto;
   width: min(1120px,96vw);
